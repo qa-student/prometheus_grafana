@@ -1,0 +1,40 @@
+1. Deploy prometheus and grafana
+
+kubectl apply -f namespace.yaml
+
+2. create cluster rbac role
+
+kubectl apply -f clusterrole.yaml
+
+3. configmap
+
+kubectl apply -f prometheus-configmap.yaml
+
+4. deploy prometheus
+
+kubectl apply -f prometheus-deployment.yaml
+
+5. expose prometheus as a service
+
+kubectl apply -f prometheus-service.yaml
+
+6. deploy grafana config
+
+kubectl apply -f grafana-config.yaml
+
+7. deploy grafana
+
+kubectl apply -f grafana-deploy.yaml
+
+8. expose grafana as a service
+
+kubectl apply -f grafana-service.yaml
+
+9. get nodeport of service
+
+kubectl get svc -n monitoring
+
+
+access via the external ips on port 300 and 9090 respectively
+
+10. in grafana import a dashboard 8588 and wait for data to be displayed????
